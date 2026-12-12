@@ -41,8 +41,8 @@
     "siteNameSub": "静岡大学教育学部附属静岡中学校 2年",
     "schoolName": "静岡大学教育学部附属静岡中学校",
     "grade": "2年",
-    "version": "Ver.1,3,1",
-    "updatedAt": "2026-11-21"
+    "version": "Ver.1.4,0",
+    "updatedAt": "2026-12-12"
   },
   "classes": [
     { "id": "A", "name": "A組", "color": "#e5484d", "colorSoft": "#fdecec", "colorInk": "#a01e22", "teacher": "" },
@@ -286,6 +286,11 @@
     "困ったこと・問題を見つけたら『送る』のフォームから運営メンバーに連絡してください。"
   ],
   "updates": [
+    {
+      "ver": "Ver.1.4,0",
+      "date": "2026-12-12",
+      "text": "今週の時間割（月〜金）を追加しました。今日・明日だけでなく、その週の月曜から金曜までの時間割と一日情報（清掃・完全下校・連絡）をまとめて見られます。曜日のタブを押すと日ごとに切り替わり、A/B/C/Dのタブを切り替えるとそのクラスの週表示になります。"
+    },
     {
       "ver": "Ver.1.3,1",
       "date": "2026-11-21",
@@ -556,6 +561,52 @@ section { scroll-margin-top: 84px; }
   background: var(--surface);
   letter-spacing: .04em;
 }
+
+/* --------- 今週の時間割（月〜金） --------- */
+.wk-range { font-size: 12px; color: var(--ink-3); margin: 2px 0 10px; }
+.wk-tabs { display: flex; gap: 6px; margin: 0 0 12px; overflow-x: auto; padding-bottom: 2px; }
+.wk-tab {
+  flex: 1 0 auto; min-width: 52px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-family: var(--font-display); font-weight: 700; font-size: 13px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.wk-tab .d { font-size: 10px; font-weight: 500; color: var(--ink-3); }
+.wk-tab[aria-selected="true"] {
+  background: var(--cur-soft);
+  border-color: color-mix(in oklab, var(--cur) 45%, var(--line));
+  color: var(--cur-ink);
+}
+.wk-tab[aria-selected="true"] .d { color: var(--cur-ink); opacity: .85; }
+.wk-tab .mk { font-size: 9px; font-weight: 700; color: var(--cur); }
+.wk-periods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.wk-period {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  min-height: 58px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.wk-period .n { font-size: 10px; color: var(--ink-3); }
+.wk-period .sub { font-weight: 700; font-size: 13px; margin-top: 2px; word-break: break-word; }
+.wk-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.wk-meta .box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.wk-meta h5 { margin: 0 0 4px; font-size: 10px; font-weight: 500; color: var(--ink-3); }
+.wk-meta .v { font-size: 12px; font-weight: 700; }
+.wk-note {
+  margin-top: 8px; padding: 8px 10px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  font-size: 12px; color: var(--ink-2); line-height: 1.55;
+}
+.wk-empty { padding: 18px 10px; text-align: center; font-size: 12px; color: var(--ink-3); }
 
 /* --------- Hero: Today --------- */
 .hero {
@@ -1314,7 +1365,7 @@ footer {
         <span class="brand-sub" id="school-name">静岡大学教育学部附属静岡中学校 2年</span>
       </div>
     </div>
-    <span class="ver-tag" id="ver-tag">Ver.1,2,0</span>
+    <span class="ver-tag" id="ver-tag">Ver.1.4,0</span>
   </div>
   <div class="search-wrap">
     <input class="search" id="global-search" type="search" placeholder="サイト内を検索（例:時間割、テスト範囲、文化祭）" aria-label="サイト内検索" autocomplete="off" />
@@ -1388,6 +1439,21 @@ footer {
       <span>過去・未来の時間割</span>
     </a>
   </div>
+
+  <!-- ===================== Week Schedule ===================== -->
+  <section id="week-schedule" data-screen-label="03 今週の時間割">
+    <div class="section-head">
+      <h2>今週の時間割</h2>
+      <span class="hint">月〜金</span>
+      <span class="rule"></span>
+    </div>
+    <div class="card">
+      <p class="can-do">このページでできること:選択中のクラスの1週間（月〜金）の時間割と一日情報をまとめて確認。</p>
+      <div class="wk-range" id="wk-range">読み込み中…</div>
+      <div class="wk-tabs" id="wk-tabs" role="tablist" aria-label="曜日切替"></div>
+      <div id="wk-body"></div>
+    </div>
+  </section>
 
   <!-- ===================== Countdown ===================== -->
   <section id="events-cd" data-screen-label="02 行事カウントダウン">
@@ -1605,7 +1671,7 @@ footer {
 </main>
 
 <footer>
-  <div>2年 学年サイト Ver.1,2,0</div>
+  <div>2年 学年サイト Ver.1.4,0</div>
 </footer>
 
 <!-- ===================== Bottom Tab Bar ===================== -->
@@ -1938,6 +2004,7 @@ footer {
     $$('.class-tab').forEach(el => el.setAttribute('aria-selected', el.dataset.cls === id ? 'true' : 'false'));
     renderHero();
     renderForms();
+    renderWeek();
   }
   // apply initial cur vars
   setCurrentClass(currentClass);
@@ -2025,6 +2092,181 @@ footer {
       $('#today-dismissal').textContent = (finalgohometime[0] + "時" + finalgohometime[1] + "分");
     };
   }
+  // ==================================================================
+  // 今週の時間割（月〜金）　※既存のDataLoadFromDB/scheduledate/DatasFromDBには触れない独立機能
+  // ==================================================================
+  var WEEK_BASE  = "https://ikwhbxyhjlfxtgcffhxk.supabase.co/rest/v1/";
+  var WEEK_KEY   = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlrd2hieHloamxmeHRnY2ZmaHhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTczMjMsImV4cCI6MjEwNTM5MzMyM30.Ju56fyHy8UJ3ooQWRcMGXDPjleKJ0kdMn0cb4HFJYZg";
+  var weekState  = { status: 'loading', same: [], cls: {}, anchor: null, monday: null, sel: null, err: '' };
+
+  function weekHeaders(){
+    return { "apikey": WEEK_KEY, "authorization": "Bearer " + WEEK_KEY, "content-type": "application/json" };
+  }
+  function weekFetch(table, query){
+    return fetch(WEEK_BASE + table + (query || ''), { method: 'GET', headers: weekHeaders() })
+      .then(function(r){
+        if (!r.ok) throw new Error(table + ' ' + r.status);
+        return r.text();
+      })
+      .then(function(t){ return JSON.parse(t || '[]'); });
+  }
+  function weekYmd(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function weekParse(str){
+    const p = String(str).split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function weekHm(str){
+    if (!str) return '—';
+    const p = String(str).split(':');
+    return p.length >= 2 ? (Number(p[0]) + '時' + p[1] + '分') : str;
+  }
+
+  function weekLoadFromDB(){
+    const n = new Date();
+    // 既存仕様と同じ「14時で切り替え」に合わせた基準日
+    const cutoff = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    if (n.getHours() >= 14) cutoff.setDate(cutoff.getDate() + 1);
+    const cutoffStr = weekYmd(cutoff);
+
+    weekFetch('Same').then(function(rows){
+      const same = (rows || []).slice().sort(function(a,b){ return a.Date < b.Date ? -1 : a.Date > b.Date ? 1 : 0; });
+      weekState.same = same;
+      // 基準日以降でいちばん近い日を「表示中の日」とみなす
+      let anchor = null;
+      for (let i = 0; i < same.length; i++){
+        if (same[i].Date >= cutoffStr){ anchor = same[i].Date; break; }
+      }
+      if (!anchor){ weekState.status = 'nodata'; weekState.err = 'この先の予定はまだ登録されていません'; renderWeek(); return; }
+      weekState.anchor = anchor;
+
+      // その日を含む月〜金（土日は次の月曜へ）
+      const a = weekParse(anchor);
+      const wd = a.getDay();
+      const mon = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+      if (wd === 0) mon.setDate(mon.getDate() + 1);
+      else if (wd === 6) mon.setDate(mon.getDate() + 2);
+      else mon.setDate(mon.getDate() - (wd - 1));
+      weekState.monday = weekYmd(mon);
+
+      const fri = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate());
+      fri.setDate(fri.getDate() + 4);
+      const monday = weekYmd(mon), friday = weekYmd(fri);
+
+      // 5日分のどれかを初期選択（基準日が平日ならその日、そうでなければ月曜）
+      weekState.sel = (anchor >= monday && anchor <= friday) ? anchor : monday;
+
+      const range = 'Date=gte.' + monday + '&Date=lte.' + friday;
+      const ids = ['A','B','C','D'];
+      return Promise.all(ids.map(function(id){
+        return weekFetch('2' + id, '?' + range)
+          .then(function(r){ weekState.cls[id] = r || []; })
+          .catch(function(){ weekState.cls[id] = []; });
+      })).then(function(){
+        weekState.status = 'ready';
+        renderWeek();
+      });
+    }).catch(function(e){
+      weekState.status = 'error';
+      weekState.err = String(e && e.message ? e.message : e);
+      renderWeek();
+    });
+  }
+
+  function weekDays(){
+    if (!weekState.monday) return [];
+    const out = [];
+    const m = weekParse(weekState.monday);
+    const wj = ['月','火','水','木','金'];
+    for (let i = 0; i < 5; i++){
+      const d = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i);
+      out.push({ ymd: weekYmd(d), d: d, label: wj[i] });
+    }
+    return out;
+  }
+  function weekSameFor(ymd){
+    return weekState.same.find(function(r){ return r.Date === ymd; });
+  }
+  function weekClassFor(cls, ymd){
+    const arr = weekState.cls[cls] || [];
+    return arr.find(function(r){ return r.Date === ymd; });
+  }
+
+  function renderWeek(){
+    if (!weekState) return;   // 初期化前に呼ばれた場合は何もしない
+    const rangeEl = $('#wk-range');
+    const tabsEl  = $('#wk-tabs');
+    const bodyEl  = $('#wk-body');
+    if (!rangeEl || !tabsEl || !bodyEl) return;
+
+    if (weekState.status === 'loading'){
+      rangeEl.textContent = '読み込み中…';
+      tabsEl.innerHTML = ''; bodyEl.innerHTML = '';
+      return;
+    }
+    if (weekState.status !== 'ready'){
+      rangeEl.textContent = '時間割';
+      tabsEl.innerHTML = '';
+      bodyEl.innerHTML = '<div class="wk-empty">' + escapeHtml(weekState.err || 'この週の時間割はまだ登録されていません') + '</div>';
+      return;
+    }
+
+    const days = weekDays();
+    const first = days[0].d, last = days[4].d;
+    rangeEl.textContent = (first.getMonth()+1) + '/' + first.getDate() + '（' + days[0].label + '）〜'
+                        + (last.getMonth()+1) + '/' + last.getDate() + '（' + days[4].label + '）・2年' + currentClass + '組';
+
+    // 今日/明日の目印
+    const t0 = new Date();
+    const todayYmd = weekYmd(t0);
+    const tmr = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 1);
+    const tmrYmd = weekYmd(tmr);
+
+    tabsEl.innerHTML = days.map(function(d){
+      const mk = d.ymd === todayYmd ? '今日' : (d.ymd === tmrYmd ? '明日' : '');
+      return '<button class="wk-tab" role="tab" data-day="' + d.ymd + '" aria-selected="' + (d.ymd === weekState.sel) + '">'
+           + '<span>' + d.label + '</span>'
+           + '<span class="d">' + (d.d.getMonth()+1) + '/' + d.d.getDate() + '</span>'
+           + (mk ? '<span class="mk">' + mk + '</span>' : '')
+           + '</button>';
+    }).join('');
+    $$('.wk-tab', tabsEl).forEach(function(b){
+      b.onclick = function(){ weekState.sel = b.dataset.day; renderWeek(); };
+    });
+
+    const sel = weekState.sel || days[0].ymd;
+    const clsRow = weekClassFor(currentClass, sel);
+    const smRow  = weekSameFor(sel);
+
+    let html = '';
+    if (!clsRow && !smRow){
+      const d = weekParse(sel);
+      html += '<div class="wk-empty">' + (d.getMonth()+1) + '月' + d.getDate() + '日の時間割はまだ登録されていません</div>';
+      bodyEl.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="wk-periods">';
+    for (let n = 1; n <= 6; n++){
+      const v = clsRow && clsRow[n] != null && String(clsRow[n]).trim() !== '' ? clsRow[n] : '—';
+      html += '<div class="wk-period"><span class="n">' + n + '限</span><span class="sub">' + escapeHtml(v) + '</span></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="wk-meta">'
+          +   '<div class="box"><h5>清掃</h5><div class="v">' + escapeHtml(smRow ? (smRow.Cleaning || '—') : '—') + '</div></div>'
+          +   '<div class="box"><h5>完全下校</h5><div class="v">' + escapeHtml(weekHm(smRow ? smRow.FinalGoHomeTime : '')) + '</div></div>'
+          + '</div>';
+    if (smRow && smRow.Note){
+      html += '<div class="wk-note">' + escapeHtml(smRow.Note) + '</div>';
+    }
+    bodyEl.innerHTML = html;
+  }
+
+  renderWeek();
+  weekLoadFromDB();
+
   renderHero();
   DataLoadFromDB().then(() => {renderHero()});
 
@@ -2319,6 +2561,7 @@ footer {
     const SECTIONS = [
       ['today',       '今日・明日の時間割',       '時間割 清掃 掃除 最終下校 下校時刻 完全下校 一日情報 今日 明日 何限'],
       ['events-cd',   '行事カウントダウン',       '行事 体育祭 文化祭 学年旅行 カウントダウン 何日後'],
+      ['week-schedule','今週の時間割（月〜金）',     '時間割 週 月曜 火曜 水曜 木曜 金曜 一週間 来週 今週'],
       ['week',        '今週の要点',               '今週 要点 ひとこと'],
       ['upcoming',    '今後の予定',               '予定 今後 スケジュール'],
       ['tests',       'テスト範囲',               'テスト 範囲 科目 教科 期末 中間 前期末 後期末'],
@@ -2764,6 +3007,7 @@ footer {
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
