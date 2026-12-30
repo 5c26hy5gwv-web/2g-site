@@ -26,8 +26,8 @@ const site_data = {
     "siteNameSub": "静岡大学教育学部附属静岡中学校 2年",
     "schoolName": "静岡大学教育学部附属静岡中学校",
     "grade": "2年",
-    "version": "Ver.1.4,0",
-    "updatedAt": "2026-12-12"
+    "version": "Ver.1.5,0",
+    "updatedAt": "2026-12-30"
   },
   "classes": [
     { "id": "A", "name": "A組", "color": "#e5484d", "colorSoft": "#fdecec", "colorInk": "#a01e22", "teacher": "" },
