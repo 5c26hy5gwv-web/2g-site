@@ -228,6 +228,33 @@
     })
   })}
 
+function DataLoadFromDB2(){
+  return new Promise((resolve,reject) => {
+    let req = new XMLHttpRequest();
+    req.open("GET","https://ikwhbxyhjlfxtgcffhxk.supabase.co/rest/v1/Informations?select=datetime,name,information,to2A,to2B,to2C,to2D");
+    req.setRequestHeader("apikey","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlrd2hieHloamxmeHRnY2ZmaHhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTczMjMsImV4cCI6MjEwNTM5MzMyM30.Ju56fyHy8UJ3ooQWRcMGXDPjleKJ0kdMn0cb4HFJYZg");
+    req.setRequestHeader("authorization","Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlrd2hieHloamxmeHRnY2ZmaHhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTczMjMsImV4cCI6MjEwNTM5MzMyM30.Ju56fyHy8UJ3ooQWRcMGXDPjleKJ0kdMn0cb4HFJYZg");
+    req.setRequestHeader("content-type","application/json");
+    req.addEventListener("load",() => {
+      if((req.status >= 200 && req.status < 300) || req.status == 304){
+        let ret = JSON.parse('{"data":' + req.responseText + "}").data;
+        //新着順に
+        ret.sort((a,b) => {
+          return b.datetime - a.datetime;
+        })
+        console.log(ret);
+        resolve();
+      }
+      else{
+        alert("エラー：DataLoadFromDB2()");
+        console.log(req.responseText);
+        reject();
+      }
+    })
+    req.send();
+  })
+}
+DataLoadFromDB2();
 
 ///ここまで特殊処理///
 

@@ -13,7 +13,6 @@ const site_data = {
     "・upcoming    … 今後の予定",
     "・tests       … テスト範囲（教科ごと・4クラス分まとめ）",
     "・goals       … 各クラスの目標カレンダー（A/B/C/D）",
-    "・committees  … 係・委員会 連絡板",
     "・surveys     … アンケート（Googleフォーム連携）",
     "・faqs        … FAQ",
     "・forms       … 意見箱・質問フォーム（クラス別）・新機能募集",
@@ -123,7 +122,6 @@ const site_data = {
     "monthLabel": "",
     "byClass": {}
   },
-  "committees": [],
   "surveys": [],
   "faqs": [
     {
