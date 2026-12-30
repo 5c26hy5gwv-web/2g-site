@@ -229,22 +229,7 @@
   })}
 
 
-///ここまで特殊処理、とでも思ったか、ここからだ本番は///
-
-function getJSONDATA(func){
-    //funcの処理はレンダリング。レンダリングを取得後コールバックで行う。
-    let req = new XMLHttpRequest();
-    req.open("GET","index_編集するときはこれ.json");
-    req.addEventListener("load",() => {
-        if((req.status >= 200 && req.status < 300) || req.status == 304){
-            func(req.responseText);
-        }
-        else{
-            alert("エラー：index_main.js getJSONDATA()\n再読み込みして、解消されない場合はサイト管理者に連絡してください。")
-        }
-    })
-    req.send();
-};
+///ここまで特殊処理///
 
 /* ==================================================================
    2Gサイト レンダリング=非同期処理
