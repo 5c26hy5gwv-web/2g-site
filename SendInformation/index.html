@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>情報等投稿システム</title>
+        <style>
+            #content{
+                width: 90%;
+                height: 200px;
+                resize: none;
+            }
+            .red{
+                color:#FF0000;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>伝達事項投稿システム</h1>
+        <p>伝達する事項や必要な情報を学年サイトで共有できます。<br>不正な利用が発見された場合は削除します。また、誹謗中傷などが確認された場合教師への連絡などを行います。<br>会話などの不要な内容も削除します。<br>※ハンドルネームは公開されます。そのため、本名は入力しないようにしてください。</p>
+        <div>
+            <label>ハンドルネーム</label>
+            <input type="text" id="name"><label id="nameerror" class="red"></label><br>
+            <label>内容(最大1000字、改行は投稿時に削除されます)</label><br>
+            <textarea id="content" maxlength="1000" wrap="off"></textarea><br>
+            <label>可視性の設定：投稿先のクラスを設定してください。</label><br>
+            <label>2A</label>
+            <select id="2A">
+                <option value="on">投稿する</option>
+                <option value="off">投稿しない</option>
+            </select>
+            <br>
+            <label>2B</label>
+            <select id="2B">
+                <option value="on">投稿する</option>
+                <option value="off">投稿しない</option>
+            </select>
+            <br>
+            <label>2C</label>
+            <select id="2C">
+                <option value="on">投稿する</option>
+                <option value="off">投稿しない</option>
+            </select>
+            <br>
+            <label>2D</label>
+            <select id="2D">
+                <option value="on">投稿する</option>
+                <option value="off">投稿しない</option>
+            </select>
+            <br>
+            <p>必要な際の本人特定、犯罪発生時の情報提供（無いと思うけど）のため、IPアドレスと投稿時間を収集します。同意いただける場合のみ投稿してください。</p>
+            <select id="agree">
+                <option value="on">同意する</option>
+                <option value="off" selected>同意しない</option>
+            </select>
+            <button type="button" id="send">投稿する</button>
+        </div>
+        <p class="red" id="return"></p>
+
+        <script src="index_main.js"></script>
+    </body>
+</html>
