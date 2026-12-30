@@ -242,8 +242,7 @@ function DataLoadFromDB2(){
         ret.sort((a,b) => {
           return b.datetime - a.datetime;
         })
-        console.log(ret);
-        resolve();
+        resolve(ret);
       }
       else{
         alert("エラー：DataLoadFromDB2()");
@@ -762,31 +761,50 @@ DataLoadFromDB2();
   }
 
   // ---- Committees
+  function com(data){
   const commEl = $('#comm-list');
   commEl.innerHTML = '';
-  if (!DATA.committees || DATA.committees.length === 0) {
+  if (!data || data.length === 0) {
     commEl.innerHTML = `
       <div class="coming-soon">
         <span class="cs-emoji">📌</span>
-        coming soon
-        <span class="cs-sub">係・委員会の連絡はここに載ります</span>
+        特になし！
+        <span class="cs-sub">伝達事項はここに載ります</span>
       </div>
     `;
   } else {
-    DATA.committees.forEach(cm => {
+    data.forEach(cm => {
+      //対象決定
+      let target = "";
+      if(cm.to2A)target += "A";
+      if(cm.to2B){
+        if(target == "")target += "B";
+        else target += ",B";
+      };
+      if(cm.to2C){
+        if(target == "")target += "C";
+        else target += ",C";
+      };
+      if(cm.to2D){
+        if(target == "")target += "D";
+        else target += ",D";
+      };
+
       const el = document.createElement('div');
       el.className = 'comm-item';
       el.innerHTML = `
         <div class="comm-head">
-          <span class="comm-name">${escapeHtml(cm.name)}</span>
-          ${renderTargetChips(cm.target)}
+          <span class="comm-name">${escapeHtml(cm.name + " から　対象：")}</span>
+          ${renderTargetChips(target)}
         </div>
-        <div class="comm-msg">${escapeHtml(cm.message)}</div>
-        ${cm.deadline ? `<div class="comm-meta">締切:${formatDateJa(cm.deadline)}</div>` : ''}
+        <div class="comm-msg">${escapeHtml(cm.information)}<br>${'投稿日：' + datetostr(cm.datetime)}</div>
       `;
+
       commEl.appendChild(el);
     });
   }
+  }
+  DataLoadFromDB2().then(d => {com(d)});
 
   // ---- Surveys
   const surveyEl = $('#survey-list');
@@ -1252,3 +1270,11 @@ DataLoadFromDB2();
   function closePanel() { root.innerHTML = ''; }
   document.getElementById('tweaks-btn').onclick = openPanel;
 })();
+
+function datetostr(datetimenum){
+  datetime = String(datetimenum);
+  let y = String(datetime.substring(0,4));
+  let m = String(datetime.substring(4,6));
+  let d = String(datetime.substring(6,8));
+  return (y + "年" + m + "月" + d + "日");
+}

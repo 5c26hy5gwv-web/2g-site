@@ -968,7 +968,7 @@ footer {
   max-width: var(--maxw);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 2px;
   padding: 0 8px;
 }
@@ -1095,3 +1095,8 @@ footer {
 .tw-toggle input:checked + span { background: var(--accent); }
 .tw-toggle input:checked + span::before { transform: translateX(18px); }
 .tw-hint { color: var(--ink-3); font-size: 12px; padding-top: 10px; line-height: 1.5; }
+
+.KHoriginal{
+  font-size: 15px;
+  color: #808080;
+}

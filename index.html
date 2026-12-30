@@ -93,14 +93,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       </span>
       <span>送る</span>
-    <a href="class/class.html">
+    </a>
+    <a href="#committees">
       <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       </span>
-      <span>過去・未来の時間割</span>
+      <span>伝達事項</span>
     </a>
   </div>
-
   <!-- ===================== Week Schedule ===================== -->
   <section id="week-schedule" data-screen-label="03 今週の時間割">
     <div class="section-head">
@@ -114,6 +114,7 @@
       <div class="wk-tabs" id="wk-tabs" role="tablist" aria-label="曜日切替"></div>
       <div id="wk-body"></div>
     </div>
+    <a href="class/class.html" class="KHoriginal">週をまたぐ予定はこちらから</a>
   </section>
 
   <!-- ===================== Countdown ===================== -->
@@ -186,13 +187,14 @@
   <!-- ===================== Committees ===================== -->
   <section id="committees" data-screen-label="08 係・委員会">
     <div class="section-head">
-      <h2>係・委員会 連絡板</h2>
+      <h2>諸事項伝達掲示板</h2>
       <span class="hint">誰宛？いつまで？</span>
       <span class="rule"></span>
     </div>
     <div class="card">
       <div class="comm-list" id="comm-list"></div>
     </div>
+    <a href="SendInformation/index.html" class="KHoriginal">伝達事項の追加はここからどうぞ</a>
   </section>
 
   <!-- ===================== Surveys ===================== -->
@@ -357,6 +359,10 @@
     <a href="#send" data-target="send">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       <span>送る</span>
+    </a>
+    <a href="#committees" data-target="committees">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+      <span>伝達事項</span>
     </a>
   </div>
 </nav>
