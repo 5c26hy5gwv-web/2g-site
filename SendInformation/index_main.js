@@ -42,7 +42,7 @@ function send(ip){
     content.to2D = parsebool($("2D").value);
 
     let d = new Date();
-    content.datetime = (String(d.getFullYear()) + String((d.getMonth() + 1)) + String(d.getDate()) + String(d.getHours()) + String(d.getMinutes()) + String(d.getSeconds()));
+    content.datetime = (String(d.getFullYear())(4,"0") + String((d.getMonth() + 1)).padStart(2,"0") + String(d.getDate())(2,"0") + String(d.getHours())(2,"0") + String(d.getMinutes())(2,"0") + String(d.getSeconds()))(2,"0");
     $("send").setAttribute("disabled","true");
     push(JSON.stringify(content));
 }
